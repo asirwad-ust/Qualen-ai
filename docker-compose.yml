@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  qualen-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # Add your environment variables here
+      # - BIGQUERY_PROJECT_ID=your_project_id
+      # - BIGQUERY_DATASET=your_dataset
+      # - BIGQUERY_TABLE_TESTS=your_tests_table
+      # - BIGQUERY_TABLE_REQUIREMENTS=your_requirements_table
+      # - GOOGLE_APPLICATION_CREDENTIALS_JSON=your_credentials_json
+      # - GEMINI_API_KEY=your_gemini_api_key
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Optional: Add a development service
+  qualen-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3001:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+    profiles:
+      - dev
