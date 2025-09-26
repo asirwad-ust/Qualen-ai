@@ -15,7 +15,7 @@ export default function DocsPage() {
               you generate compliant test cases from your requirements.
             </p>
             <div className="text-xs text-muted-foreground">
-              Part of UST D3 "Hack the Vibe" Hackathon. Team: Asirwad Sali (Developer), Narendran Murali (AI Engineer),
+              Part of D3 "Hack the Vibe" Hackathon. Team: Asirwad Sali (Developer), Narendran Murali (AI Engineer),
               Amith MP (DevOps & GCP), Kailas Nath S (Product Analyst).
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function DocsPage() {
                 <CardTitle>About this MVP</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Built for the UST D3 "Hack the Vibe" Hackathon as a demo of AI-powered, compliance-aware QA workflows.
+                Built for the D3 "Hack the Vibe" Hackathon as a demo of AI-powered, compliance-aware QA workflows.
               </CardContent>
             </Card>
           </div>
